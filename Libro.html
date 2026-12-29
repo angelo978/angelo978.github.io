@@ -21,6 +21,33 @@
             align-items: center;
         }
 
+        .status-bar {
+            max-width: 1100px;
+            width: 100%;
+            background: #1e3a5f;
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            font-size: 0.98rem;
+        }
+
+        .status-clock {
+            font-variant-numeric: tabular-nums;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .status-countdown {
+            font-weight: bold;
+        }
+
         .book-container {
             max-width: 1100px;
             width: 100%;
@@ -83,6 +110,7 @@
         .storia-section p {
             font-size: 1.1rem;
             line-height: 1.8;
+            margin-bottom: 0.8rem;
         }
 
         /* INDICE */
@@ -152,6 +180,7 @@
             margin-top: 0;
             color: #1e3a5f;
             font-size: 1.5rem;
+            margin-bottom: 0.6rem;
         }
 
         .scene .testo p {
@@ -237,15 +266,20 @@
 </head>
 <body>
 
+<div class="status-bar" aria-live="polite">
+    <span id="orologio" class="status-clock">15:08:00</span>
+    <span id="conto-alla-rovescia" class="status-countdown">🎅 Natale è passato da 4 giorni</span>
+</div>
+
 <div class="book-container">
 
     <!-- COPERTINA -->
     <div class="copertina">
-    <img src="foto/pinguino.png" alt="Logo del Pinguino" style="width:80px; height:auto; margin-bottom:0.5rem; display:inline-block;">
-    <h1 style="margin-top:0;">La Storia del Pinguino di Natale</h1>
-    <p class="sottotitolo">Un'avventura natalizia attraverso l'Europa</p>
-    <p class="autore">✍️ di Angelo978</p>
-</div>
+        <img src="foto/pinguino.png" alt="Logo del Pinguino" style="width:80px; height:auto; margin-bottom:0.5rem; display:inline-block;">
+        <h1 style="margin-top:0;">La Storia del Pinguino di Natale</h1>
+        <p class="sottotitolo">Un'avventura natalizia attraverso l'Europa</p>
+        <p class="autore">✍️ di Angelo978</p>
+    </div>
 
     <!-- STORIA -->
     <div class="storia-section">
@@ -306,7 +340,7 @@
 
     <!-- Scena 0 -->
     <div id="scena0" class="scene speciale">
-        <img src="foto/pinguino0.png" alt="Scena 0">
+        <img src="foto/pinguino0.png" alt="Scena 0" loading="lazy">
         <div class="testo">
             <h3>🏖️🐧 Scena 0 — Praia da Rocha, Portogallo</h3>
             <p>"Il monitor magico di Babbo Natale ha tracciato la soletta, mi ha sparato in Portogallo col Cannone Natalizio in modalità acrobata dei ghiacci." Finalmente ho trovato la soletta conficcata nella sabbia. Sembra un amuleto… ma pesa come un condizionatore. Perché non poteva essere un portachiavi?</p>
@@ -315,7 +349,7 @@
 
     <!-- Scena 1 -->
     <div id="scena1" class="scene invertita">
-        <img src="foto/pinguino1.png" alt="Scena 1">
+        <img src="foto/pinguino1.png" alt="Scena 1" loading="lazy">
         <div class="testo">
             <h3>🌴 1 — Spiaggia, Portogallo</h3>
             <p>Ora che ho la soletta… devo riportarla al Polo Nord. Che gioia. "Sto fondendo come un gelato al sole, e la sabbia mi prende in giro."</p>
@@ -324,7 +358,7 @@
 
     <!-- Scena 2 -->
     <div id="scena2" class="scene">
-        <img src="foto/pinguino2.png" alt="Scena 2">
+        <img src="foto/pinguino2.png" alt="Scena 2" loading="lazy">
         <div class="testo">
             <h3>🏜️ 2 — Deserto di Tabernas</h3>
             <p>"Il sole mi sta cuocendo come un pollo, e il vento mi insulta in spagnolo."</p>
@@ -333,7 +367,7 @@
 
     <!-- Scena 3 -->
     <div id="scena3" class="scene invertita">
-        <img src="foto/pinguino3.png" alt="Scena 3">
+        <img src="foto/pinguino3.png" alt="Scena 3" loading="lazy">
         <div class="testo">
             <h3>🌾 3 — Camargue, Francia</h3>
             <p>"Questi fenicotteri mi guardano come se fossi un turista povero."</p>
@@ -342,7 +376,7 @@
 
     <!-- Scena 4 -->
     <div id="scena4" class="scene">
-        <img src="foto/pinguino4.png" alt="Scena 4">
+        <img src="foto/pinguino4.png" alt="Scena 4" loading="lazy">
         <div class="testo">
             <h3>🌺 4 — Collina dei papaveri</h3>
             <p>"I papaveri mi giudicano, lo sento, sono troppo rossi apposta."</p>
@@ -351,7 +385,7 @@
 
     <!-- Scena 4s -->
     <div id="scena4s" class="scene speciale invertita">
-        <img src="foto/pinguino4s.png" alt="Scena 4s">
+        <img src="foto/pinguino4s.png" alt="Scena 4s" loading="lazy">
         <div class="testo">
             <h3>🚗🐧❄️ Scena 4s — Panda 4x4</h3>
             <p>Il pinguino sta lasciando la Francia, arrabbiato e sudato, trascinando la slitta rossa che pesa come un trattore. Sta per entrare in Italia, e già si lamenta: "Scommetto che qui sarà ancora più caldo…"</p>
@@ -367,7 +401,7 @@
 
     <!-- Scena 5 -->
     <div id="scena5" class="scene">
-        <img src="foto/pinguino5.png" alt="Scena 5">
+        <img src="foto/pinguino5.png" alt="Scena 5" loading="lazy">
         <div class="testo">
             <h3>🏔️ 5 — Monviso / Traforo del Viso</h3>
             <p>"Questa montagna è troppo alta per dispetto, lo fa apposta."</p>
@@ -376,7 +410,7 @@
 
     <!-- Scena 6 -->
     <div id="scena6" class="scene invertita">
-        <img src="foto/pinguino6.png" alt="Scena 6">
+        <img src="foto/pinguino6.png" alt="Scena 6" loading="lazy">
         <div class="testo">
             <h3>🏞️ 6 — Ceresole Reale</h3>
             <p>"L'acqua è troppo limpida, mi dà fastidio agli occhi."</p>
@@ -385,7 +419,7 @@
 
     <!-- Scena 7 -->
     <div id="scena7" class="scene">
-        <img src="foto/pinguino7.png" alt="Scena 7">
+        <img src="foto/pinguino7.png" alt="Scena 7" loading="lazy">
         <div class="testo">
             <h3>🎿 7 — Cervinia</h3>
             <p>"Questi sciatori fanno i fighi, ma io ho la slitta che pesa come un trattore."</p>
@@ -394,7 +428,7 @@
 
     <!-- Scena 8 -->
     <div id="scena8" class="scene invertita">
-        <img src="foto/pinguino8.png" alt="Scena 8">
+        <img src="foto/pinguino8.png" alt="Scena 8" loading="lazy">
         <div class="testo">
             <h3>🏔️ 8 — Zermatt, Cervino</h3>
             <p>"Il Cervino è troppo perfetto, sembra photoshoppato, mi irrita."</p>
@@ -403,7 +437,7 @@
 
     <!-- Scena 9 -->
     <div id="scena9" class="scene">
-        <img src="foto/pinguino9.png" alt="Scena 9">
+        <img src="foto/pinguino9.png" alt="Scena 9" loading="lazy">
         <div class="testo">
             <h3>❄️ 9 — Interlaken, Jungfrau</h3>
             <p>"Il ghiacciaio scricchiola per provocarmi, lo so."</p>
@@ -412,7 +446,7 @@
 
     <!-- Scena 10 -->
     <div id="scena10" class="scene invertita">
-        <img src="foto/pinguino10.png" alt="Scena 10">
+        <img src="foto/pinguino10.png" alt="Scena 10" loading="lazy">
         <div class="testo">
             <h3>🌉 10 — Lucerna, Kapellbrücke</h3>
             <p>"Questo ponte è troppo antico, mi fa sentire giovane e scemo."</p>
@@ -421,7 +455,7 @@
 
     <!-- Scena 11 -->
     <div id="scena11" class="scene">
-        <img src="foto/pinguino11.png" alt="Scena 11">
+        <img src="foto/pinguino11.png" alt="Scena 11" loading="lazy">
         <div class="testo">
             <h3>🏰 11 — Innsbruck</h3>
             <p>"Le montagne qui mi fissano come se fossi un intruso."</p>
@@ -430,7 +464,7 @@
 
     <!-- Scena 12 -->
     <div id="scena12" class="scene invertita">
-        <img src="foto/pinguino12.png" alt="Scena 12">
+        <img src="foto/pinguino12.png" alt="Scena 12" loading="lazy">
         <div class="testo">
             <h3>🎼 12 — Salisburgo</h3>
             <p>"Mozart ovunque, non posso fare un passo senza sentire un do maggiore."</p>
@@ -439,7 +473,7 @@
 
     <!-- Scena 12s -->
     <div id="scena12s" class="scene speciale">
-        <img src="foto/pinguino12s.png" alt="Scena 12s">
+        <img src="foto/pinguino12s.png" alt="Scena 12s" loading="lazy">
         <div class="testo">
             <h3>🚧🐧❄️ Scena 12s — Dogana</h3>
             <p>Il pinguino, dopo aver attraversato l'Austria, arriva al confine tedesco trascinando la sua slitta rossa carica di pere. Davanti a lui, una barriera con la scritta ZOLL e un doganiere tedesco dall'aria severa. Il doganiere lo squadra, controlla la slitta e borbotta: "Questo veicolo a trazione animale non conforme."</p>
@@ -449,7 +483,7 @@
 
     <!-- Scena 13 -->
     <div id="scena13" class="scene invertita">
-        <img src="foto/pinguino13.png" alt="Scena 13">
+        <img src="foto/pinguino13.png" alt="Scena 13" loading="lazy">
         <div class="testo">
             <h3>🍺 13 — Monaco</h3>
             <p>"Tutti bevono birra tranne me, mi sento discriminato."</p>
@@ -458,7 +492,7 @@
 
     <!-- Scena 14 -->
     <div id="scena14" class="scene">
-        <img src="foto/pinguino14.png" alt="Scena 14">
+        <img src="foto/pinguino14.png" alt="Scena 14" loading="lazy">
         <div class="testo">
             <h3>🏰 14 — Norimberga</h3>
             <p>"Il castello è troppo grande, mi mette ansia."</p>
@@ -467,7 +501,7 @@
 
     <!-- Scena 15 -->
     <div id="scena15" class="scene invertita">
-        <img src="foto/pinguino15.png" alt="Scena 15">
+        <img src="foto/pinguino15.png" alt="Scena 15" loading="lazy">
         <div class="testo">
             <h3>🌬️ 15 — Amburgo</h3>
             <p>"Il vento mi spinge sempre dalla parte sbagliata, è personale."</p>
@@ -476,7 +510,7 @@
 
     <!-- Scena 16 -->
     <div id="scena16" class="scene">
-        <img src="foto/pinguino16.png" alt="Scena 16">
+        <img src="foto/pinguino16.png" alt="Scena 16" loading="lazy">
         <div class="testo">
             <h3>🛳️ 16 — Copenaghen</h3>
             <p>"La Sirenetta non mi saluta, che maleducata."</p>
@@ -485,7 +519,7 @@
 
     <!-- Scena 17 -->
     <div id="scena17" class="scene invertita">
-        <img src="foto/pinguino17.png" alt="Scena 17">
+        <img src="foto/pinguino17.png" alt="Scena 17" loading="lazy">
         <div class="testo">
             <h3>📚 17 — Odense</h3>
             <p>"Le fiabe di Andersen sono troppo tristi, mi deprimono."</p>
@@ -494,7 +528,7 @@
 
     <!-- Scena 18 -->
     <div id="scena18" class="scene">
-        <img src="foto/pinguino18.png" alt="Scena 18">
+        <img src="foto/pinguino18.png" alt="Scena 18" loading="lazy">
         <div class="testo">
             <h3>🌲 18 — Göteborg</h3>
             <p>"Le foreste qui sono troppo silenziose, mi fanno sentire osservato."</p>
@@ -503,7 +537,7 @@
 
     <!-- Scena 19 -->
     <div id="scena19" class="scene invertita">
-        <img src="foto/pinguino19.png" alt="Scena 19">
+        <img src="foto/pinguino19.png" alt="Scena 19" loading="lazy">
         <div class="testo">
             <h3>🏝️ 19 — Stoccolma, arcipelago</h3>
             <p>"Ci sono troppe isole, non posso contarle tutte, mi stressa."</p>
@@ -512,7 +546,7 @@
 
     <!-- Scena 20 -->
     <div id="scena20" class="scene">
-        <img src="foto/pinguino20.png" alt="Scena 20">
+        <img src="foto/pinguino20.png" alt="Scena 20" loading="lazy">
         <div class="testo">
             <h3>⛪ 20 — Uppsala</h3>
             <p>"La cattedrale è troppo alta, mi fa venire il torcicollo."</p>
@@ -521,7 +555,7 @@
 
     <!-- Scena 21 -->
     <div id="scena21" class="scene invertita">
-        <img src="foto/pinguino21.png" alt="Scena 21">
+        <img src="foto/pinguino21.png" alt="Scena 21" loading="lazy">
         <div class="testo">
             <h3>🎅 21 — Rovaniemi</h3>
             <p>"Babbo Natale non è in ufficio, che servizio clienti scadente."</p>
@@ -530,7 +564,7 @@
 
     <!-- Scena 22 -->
     <div id="scena22" class="scene">
-        <img src="foto/pinguino22.png" alt="Scena 22">
+        <img src="foto/pinguino22.png" alt="Scena 22" loading="lazy">
         <div class="testo">
             <h3>🌨️ 22 — Lapponia innevata</h3>
             <p>"La neve cade con arroganza, mi prende di mira."</p>
@@ -539,7 +573,7 @@
 
     <!-- Scena 23 -->
     <div id="scena23" class="scene invertita">
-        <img src="foto/pinguino23.png" alt="Scena 23">
+        <img src="foto/pinguino23.png" alt="Scena 23" loading="lazy">
         <div class="testo">
             <h3>🧊 23 — Kiruna</h3>
             <p>"Il sole di mezzanotte mi confonde, non so quando dormire."</p>
@@ -548,7 +582,7 @@
 
     <!-- Scena 24 -->
     <div id="scena24" class="scene">
-        <img src="foto/pinguino24.png" alt="Scena 24">
+        <img src="foto/pinguino24.png" alt="Scena 24" loading="lazy">
         <div class="testo">
             <h3>🌌 24 — Tromsø</h3>
             <p>"L'aurora boreale fa troppo la diva, tutta luminosa."</p>
@@ -557,7 +591,7 @@
 
     <!-- Scena 24a -->
     <div id="scena24a" class="scene speciale invertita">
-        <img src="foto/pinguino24a.png" alt="Scena 24a">
+        <img src="foto/pinguino24a.png" alt="Scena 24a" loading="lazy">
         <div class="testo">
             <h3>🍣🐧❄️ Scena 24a — ARCTIC & SUSHI</h3>
             <p>Lungo la strada innevata che porta dritta a Nord (indicata dai cartelli per la E69 e Nordkapp), il pinguino nota una piccola e bizzarra costruzione in legno grezzo affacciata sul ghiaccio: il chiosco "Arctic & Sushi".</p>
@@ -570,7 +604,7 @@
 
     <!-- Scena 25 -->
     <div id="scena25" class="scene">
-        <img src="foto/pinguino25.png" alt="Scena 25">
+        <img src="foto/pinguino25.png" alt="Scena 25" loading="lazy">
         <div class="testo">
             <h3>🌍 25 — Capo Nord</h3>
             <p>"È il punto più a nord, ma non c'è neanche un bar."</p>
@@ -579,7 +613,7 @@
 
     <!-- Scena 26 -->
     <div id="scena26" class="scene invertita">
-        <img src="foto/pinguino26.png" alt="Scena 26">
+        <img src="foto/pinguino26.png" alt="Scena 26" loading="lazy">
         <div class="testo">
             <h3>❄️ 26 — Mare di Barents</h3>
             <p>"Il ghiaccio galleggia male, sembra ubriaco."</p>
@@ -588,7 +622,7 @@
 
     <!-- Scena 27 -->
     <div id="scena27" class="scene">
-        <img src="foto/pinguino27.png" alt="Scena 27">
+        <img src="foto/pinguino27.png" alt="Scena 27" loading="lazy">
         <div class="testo">
             <h3>🧊 27 — Distese bianche infinite</h3>
             <p>"Troppa neve, non c'è un cartello, mi perdo."</p>
@@ -597,7 +631,7 @@
 
     <!-- Scena 28 -->
     <div id="scena28" class="scene invertita">
-        <img src="foto/pinguino28.png" alt="Scena 28">
+        <img src="foto/pinguino28.png" alt="Scena 28" loading="lazy">
         <div class="testo">
             <h3>🔵 28 — Ghiacciai blu</h3>
             <p>"Il ghiaccio blu sembra che voglia farmi sentire inadeguato."</p>
@@ -606,7 +640,7 @@
 
     <!-- Scena 29 -->
     <div id="scena29" class="scene">
-        <img src="foto/pinguino29.png" alt="Scena 29">
+        <img src="foto/pinguino29.png" alt="Scena 29" loading="lazy">
         <div class="testo">
             <h3>🌈 29 — Aurora sul ghiaccio</h3>
             <p>"Il cielo fa lo spettacolo e io pago il biglietto col freddo."</p>
@@ -615,7 +649,7 @@
 
     <!-- Scena 30 -->
     <div id="scena30" class="scene invertita">
-        <img src="foto/pinguino30.png" alt="Scena 30">
+        <img src="foto/pinguino30.png" alt="Scena 30" loading="lazy">
         <div class="testo">
             <h3>🥶 30 — Ultima salita artica</h3>
             <p>"Il vento mi schiaffeggia, non è educato."</p>
@@ -624,7 +658,7 @@
 
     <!-- Scena 31 -->
     <div id="scena31" class="scene">
-        <img src="foto/pinguino31.png" alt="Scena 31">
+        <img src="foto/pinguino31.png" alt="Scena 31" loading="lazy">
         <div class="testo">
             <h3>🎄 31 — POLO NORD</h3>
             <p>"Ho fatto tutto sto viaggio e non c'è neanche un McDonald's."</p>
@@ -633,7 +667,7 @@
 
     <!-- Scena 32 -->
     <div id="scena32" class="scene finale invertita">
-        <img src="foto/pinguino32.png" alt="Scena 32">
+        <img src="foto/pinguino32.png" alt="Scena 32" loading="lazy">
         <div class="testo">
             <h3>🎄🐧❄️ Scena 32 — Il Gran Finale</h3>
             <p>Il pinguino è arrivato davanti alla porta del laboratorio di Babbo Natale. È stravolto, ha il cappello storto e la slitta è ormai un rottame che cigola.</p>
@@ -645,7 +679,23 @@
             <p>"No," risponde Babbo Natale con un occhiolino, "Oggi il copilota sei tu. Si vola."</p>
             <p>Il Pinguino balza sulla slitta, si mette comodo e, proprio mentre la slitta si alza in volo sopra il Polo Nord, si guarda intorno, sospira e borbotta:</p>
             <p>"Va bene, va bene… ma la prossima volta che perdo qualcosa, mando un gabbiano con il GPS. Almeno lui vola senza farmi sudare. Spero che in volo ci sia almeno un distributore di bibite, perché questo viaggio mi ha fatto venire una sete tremenda!"</p>
-            <p>La slitta sfreccia tra le stelle, con il Pinguino che, per la prima volta in 36 scene, non sta trascinando nulla.</p>
+            <p>La slitta sfreccia tra le stelle, con il Pinguino che, per la prima volta in 37 scene, non sta trascinando nulla.</p>
             <p><strong>IL NATALE È SALVO.</strong><br>(E il Pinguino è già pronto a lamentarsi per il primo regalo da consegnare).</p>
         </div>
     </div>
+
+    <footer class="footer">
+        <p>📖 La Storia del Pinguino di Natale — di Angelo978</p>
+        <a href="#top" class="torna-home" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">⬆️ Torna in cima</a>
+    </footer>
+
+</div>
+
+<script>
+    function aggiornaStato() {
+        const ora = new Date();
+
+        const hh = String(ora.getHours()).padStart(2, '0');
+        const mm = String(ora.getMinutes()).padStart(2, '0');
+        const ss = String(ora.getSeconds()).padStart(2, '0');
+        document.getElementById('orologio').
