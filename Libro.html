@@ -267,8 +267,8 @@
 <body>
 
 <div class="status-bar" aria-live="polite">
-    <span id="orologio" class="status-clock">15:08:00</span>
-    <span id="conto-alla-rovescia" class="status-countdown">🎅 Natale è passato da 4 giorni</span>
+    <span id="orologio" class="status-clock">15:17:00</span>
+    <span id="conto-alla-rovescia" class="status-countdown">🎄 Meno 361 giorni a Natale</span>
 </div>
 
 <div class="book-container">
@@ -692,10 +692,40 @@
 </div>
 
 <script>
+    const GIORNI_DOPO_NATALE_MAX = 3;
+
     function aggiornaStato() {
         const ora = new Date();
 
         const hh = String(ora.getHours()).padStart(2, '0');
         const mm = String(ora.getMinutes()).padStart(2, '0');
         const ss = String(ora.getSeconds()).padStart(2, '0');
-        document.getElementById('orologio').
+        document.getElementById('orologio').textContent = `${hh}:${mm}:${ss}`;
+
+        const oggiMezzanotte = new Date(ora.getFullYear(), ora.getMonth(), ora.getDate());
+        const nataleCorrente = new Date(ora.getFullYear(), 11, 25);
+        const diffCorrente = Math.round((nataleCorrente - oggiMezzanotte) / 86400000);
+
+        let testoConto;
+        if (diffCorrente === 0) {
+            testoConto = '🎄 Buon Natale!';
+        } else if (diffCorrente < 0 && Math.abs(diffCorrente) <= GIORNI_DOPO_NATALE_MAX) {
+            const passati = Math.abs(diffCorrente);
+            testoConto = `🎅 Natale è passato da ${passati} ${passati === 1 ? 'giorno' : 'giorni'}`;
+        } else {
+            const prossimoNatale = diffCorrente > 0
+                ? nataleCorrente
+                : new Date(ora.getFullYear() + 1, 11, 25);
+            const mancanti = Math.round((prossimoNatale - oggiMezzanotte) / 86400000);
+            testoConto = `🎄 Meno ${mancanti} ${mancanti === 1 ? 'giorno' : 'giorni'} a Natale`;
+        }
+
+        document.getElementById('conto-alla-rovescia').textContent = testoConto;
+    }
+
+    aggiornaStato();
+    setInterval(aggiornaStato, 1000);
+</script>
+
+</body>
+</html>
