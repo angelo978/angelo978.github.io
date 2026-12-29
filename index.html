@@ -161,10 +161,23 @@ function updateClock() {
 
 /* COUNTDOWN */
 function updateCountdown() {
-  const today = new Date();
-  const christmas = new Date(today.getFullYear(), 11, 25);
-  const diff = Math.ceil((christmas - today) / (1000 * 60 * 60 * 24));
-  document.getElementById("countdown").textContent = `🎄 Meno ${diff} Giorni a Natale`;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let christmas = new Date(now.getFullYear(), 11, 25);
+
+  if (today > christmas) {
+    christmas = new Date(now.getFullYear() + 1, 11, 25);
+  }
+
+  const diff = Math.round((christmas - today) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById("countdown");
+
+  if (diff === 0) {
+    el.textContent = "🎄 Buon Natale!";
+  } else {
+    const label = diff === 1 ? "Giorno" : "Giorni";
+    el.textContent = `🎄 Meno ${diff} ${label} a Natale`;
+  }
 }
 
 /* FOTO DEL MESE */
